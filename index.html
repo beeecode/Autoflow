@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./assets/style.css">
+<title>AuthFlow — Login & Signup</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ==================== -->
+<!-- LOGIN PAGE           -->
+<!-- ==================== -->
+<div class="page active" id="loginPage">
+  <div class="card">
+    <div class="logo">
+      <div class="logo-mark">🔐</div>
+      <span class="logo-text">AuthFlow</span>
+    </div>
+
+    <h1 class="card-title">Welcome back</h1>
+    <p class="card-sub">Sign in to access your protected dashboard.</p>
+
+    <div class="alert error" id="loginError">
+      <span>⚠</span> <span id="loginErrorMsg">Invalid email or password.</span>
+    </div>
+    <div class="alert success" id="loginSuccess">
+      <span>✓</span> Login successful! Redirecting...
+    </div>
+
+    <div class="form-group">
+      <label for="loginEmail">Email address</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+      <div class="field-error" id="loginEmailError">Please enter a valid email address.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="loginPassword">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+        <button class="toggle-pw" onclick="togglePw('loginPassword', this)">Show</button>
+      </div>
+      <div class="field-error" id="loginPasswordError">Password is required.</div>
+    </div>
+
+    <button class="btn-submit" id="loginBtn" onclick="handleLogin()">Sign in</button>
+
+    <div class="divider">or</div>
+
+    <div class="switch-text">
+      Don't have an account? <a onclick="showPage('signupPage')">Create one</a>
+    </div>
+
+    <div style="margin-top:20px;padding:12px 16px;background:#faf9f7;border-radius:8px;border:1px solid var(--border)">
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:4px;font-weight:600;letter-spacing:1px;text-transform:uppercase">Demo Credentials</p>
+      <p style="font-size:12px;color:var(--muted);text-align:center">Email: <strong style="color:var(--dark)">demo@authflow.com</strong> &nbsp;|&nbsp; Password: <strong style="color:var(--dark)">Demo1234!</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== -->
+<!-- SIGNUP PAGE          -->
+<!-- ==================== -->
+<div class="page" id="signupPage">
+  <div class="card">
+    <div class="logo">
+      <div class="logo-mark">🔐</div>
+      <span class="logo-text">AuthFlow</span>
+    </div>
+
+    <h1 class="card-title">Create account</h1>
+    <p class="card-sub">Join thousands of users and get started today.</p>
+
+    <div class="alert error" id="signupError">
+      <span>⚠</span> <span id="signupErrorMsg">Something went wrong.</span>
+    </div>
+    <div class="alert success" id="signupSuccess">
+      <span>✓</span> Account created! Redirecting to login...
+    </div>
+
+    <div class="form-group">
+      <label for="signupName">Full name</label>
+      <input type="text" id="signupName" placeholder="John Doe" autocomplete="name" />
+      <div class="field-error" id="signupNameError">Please enter your full name.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="signupEmail">Email address</label>
+      <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+      <div class="field-error" id="signupEmailError">Please enter a valid email address.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="signupPassword">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="signupPassword" placeholder="Min. 8 characters" autocomplete="new-password" oninput="checkStrength(this.value)" />
+        <button class="toggle-pw" onclick="togglePw('signupPassword', this)">Show</button>
+      </div>
+      <div class="pw-strength" id="pwStrength">
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <span class="strength-label" id="strengthLabel">Too weak</span>
+      </div>
+      <div class="field-error" id="signupPasswordError">Password must be at least 8 characters.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="signupConfirm">Confirm password</label>
+      <div class="input-wrap">
+        <input type="password" id="signupConfirm" placeholder="Repeat your password" autocomplete="new-password" />
+        <button class="toggle-pw" onclick="togglePw('signupConfirm', this)">Show</button>
+      </div>
+      <div class="field-error" id="signupConfirmError">Passwords do not match.</div>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="terms" />
+      <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+    </div>
+
+    <button class="btn-submit" id="signupBtn" onclick="handleSignup()">Create account</button>
+
+    <div class="switch-text">
+      Already have an account? <a onclick="showPage('loginPage')">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== -->
+<!-- DASHBOARD PAGE       -->
+<!-- ==================== -->
+<div class="page dashboard" id="dashboardPage">
+
+  <div class="dash-header">
+    <div class="dash-logo">
+      <div class="dash-logo-mark">🔐</div>
+      <span class="dash-logo-text">AuthFlow</span>
+    </div>
+    <div class="dash-user">
+      <div class="user-info">
+        <div class="user-name" id="dashUserName">John Doe</div>
+        <div class="user-email" id="dashUserEmail">john@example.com</div>
+      </div>
+      <div class="avatar" id="dashAvatar">JD</div>
+      <button class="btn-logout" onclick="handleLogout()">Log out</button>
+    </div>
+  </div>
+
+  <div class="protected-badge">
+    🔒 Protected Route — JWT Authenticated
+  </div>
+
+  <div class="welcome-banner">
+    <div class="welcome-tag">Dashboard</div>
+    <div class="welcome-title" id="welcomeTitle">Good to see you, John! 👋</div>
+    <div class="welcome-sub">You're securely logged in. Your JWT token is active and stored in localStorage.<br>This page is only accessible to authenticated users.</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(200,169,110,0.12)">🔑</div>
+      <div class="stat-value">1</div>
+      <div class="stat-label">Active Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(45,140,94,0.1)">✓</div>
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Auth Success Rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(26,26,24,0.08)">⏱</div>
+      <div class="stat-value" id="sessionTime">0m</div>
+      <div class="stat-label">Session Duration</div>
+    </div>
+  </div>
+
+  <div class="activity-card">
+    <div class="activity-title">
+      Recent Activity
+      <span style="font-size:12px;color:var(--muted);font-weight:400">Last 24 hours</span>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--success)"></div>
+      <div class="activity-text">Successful login — JWT token issued</div>
+      <div class="activity-time">Just now</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--accent)"></div>
+      <div class="activity-text">Protected route accessed — /dashboard</div>
+      <div class="activity-time">Just now</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:#6b7280"></div>
+      <div class="activity-text">Token stored in localStorage</div>
+      <div class="activity-time">Just now</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot" style="background:#6b7280"></div>
+      <div class="activity-text">User session initialized</div>
+      <div class="activity-time">Just now</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
